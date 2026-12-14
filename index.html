@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description"
+        content="A practical school management platform for fees, results, staff workflows and parent communication, with a companion app for families.">
+    <title>Sutra | School operations, brought together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #17211d;
+            --muted: #65716b;
+            --paper: #f6f7f2;
+            --white: #fff;
+            --green: #164b3c;
+            --green-dark: #10392f;
+            --lime: #d3ef80;
+            --orange: #e8794f;
+            --line: #dfe4dc;
+            --font-body: "DM Sans", sans-serif;
+            --font-display: "Manrope", sans-serif;
+            --wrap: 1160px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            color: inherit;
+            font: inherit;
+        }
+
+        .wrap {
+            width: min(var(--wrap), calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--orange);
+            content: "";
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin: 0;
+            font: 700 clamp(32px, 4vw, 48px)/1.12 var(--font-display);
+            letter-spacing: 0;
+        }
+
+        .section-copy {
+            max-width: 570px;
+            margin: 17px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 0 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            background: var(--green);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 700;
+            transition: background .2s, transform .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: var(--green-dark);
+        }
+
+        .button svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .button-light {
+            border-color: rgba(255, 255, 255, .55);
+            background: transparent;
+            color: var(--white);
+        }
+
+        .button-light:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .button-lime {
+            background: var(--lime);
+            color: var(--ink);
+        }
+
+        .button-lime:hover {
+            background: #e0f6a0;
+        }
+
+        .topbar {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            border-bottom: 1px solid rgba(23, 33, 29, .08);
+            background: rgba(246, 247, 242, .96);
+            backdrop-filter: blur(14px);
+        }
+
+        .nav {
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font: 800 21px/1 var(--font-display);
+            letter-spacing: 0;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 50% 50% 50% 8px;
+            background: var(--green);
+            color: var(--lime);
+            font: 800 16px/1 var(--font-display);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 31px;
+            color: #47544d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav .button {
+            min-height: 43px;
+            padding-inline: 16px;
+            font-size: 13px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .menu-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 650px;
+            overflow: hidden;
+            background: var(--green-dark);
+            color: var(--white);
+        }
+
+        .hero::before {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10, 36, 29, .96) 0%, rgba(12, 44, 35, .88) 43%, rgba(12, 44, 35, .28) 100%), url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=2000&q=85") center 48%/cover;
+            content: "";
+        }
+
+        .hero::after {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 130px;
+            background: linear-gradient(0deg, rgba(12, 44, 35, .36), transparent);
+            content: "";
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            min-height: 650px;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr);
+            align-items: center;
+            gap: 36px;
+            padding-block: 74px;
+        }
+
+        .hero-copy {
+            max-width: 660px;
+            animation: rise .75s both;
+        }
+
+        .hero .eyebrow {
+            color: var(--lime);
+        }
+
+        .hero h1 {
+            max-width: 690px;
+            margin: 22px 0 20px;
+            font: 700 clamp(45px, 6vw, 76px)/1.04 var(--font-display);
+            letter-spacing: 0;
+        }
+
+        .hero h1 span {
+            color: var(--lime);
+        }
+
+        .hero-copy>p {
+            max-width: 555px;
+            margin: 0;
+            color: rgba(255, 255, 255, .78);
+            font-size: 17px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 29px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 12px;
+        }
+
+        .hero-note svg {
+            width: 17px;
+            height: 17px;
+            color: var(--lime);
+        }
+
+        .hero-aside {
+            align-self: end;
+            justify-self: end;
+            width: min(100%, 330px);
+            margin-bottom: 12px;
+            padding: 23px;
+            border: 1px solid rgba(255, 255, 255, .26);
+            background: rgba(13, 44, 35, .72);
+            backdrop-filter: blur(12px);
+            animation: rise .8s .13s both;
+        }
+
+        .aside-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, .68);
+            font-size: 11px;
+        }
+
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .live-dot::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--lime);
+            content: "";
+        }
+
+        .aside-title {
+            margin: 18px 0 8px;
+            font: 700 20px/1.3 var(--font-display);
+        }
+
+        .aside-text {
+            margin: 0;
+            color: rgba(255, 255, 255, .7);
+            font-size: 12px;
+        }
+
+        .aside-rule {
+            height: 1px;
+            margin: 19px 0 15px;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .aside-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: rgba(255, 255, 255, .75);
+            font-size: 12px;
+        }
+
+        .aside-row strong {
+            color: white;
+            font-size: 12px;
+        }
+
+        .signal-bar {
+            height: 5px;
+            margin-top: 9px;
+            overflow: hidden;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .16);
+        }
+
+        .signal-bar span {
+            display: block;
+            width: 76%;
+            height: 100%;
+            background: var(--lime);
+        }
+
+        .trust-strip {
+            border-bottom: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .trust-inner {
+            display: grid;
+            min-height: 92px;
+            grid-template-columns: 1.2fr repeat(3, 1fr);
+            align-items: center;
+            gap: 22px;
+        }
+
+        .trust-intro {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .trust-icon {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf4e5;
+            color: var(--green);
+        }
+
+        .trust-icon svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .section {
+            padding-block: 100px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: .86fr 1.14fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .platform-intro {
+            max-width: 440px;
+        }
+
+        .platform-intro .section-heading {
+            margin-top: 16px;
+        }
+
+        .platform-intro .button {
+            margin-top: 26px;
+        }
+
+        .platform-board {
+            position: relative;
+            min-height: 390px;
+            padding: 24px;
+            background: #e8eee6;
+        }
+
+        .board-window {
+            overflow: hidden;
+            border: 1px solid #dce2da;
+            background: white;
+            box-shadow: 0 22px 55px rgba(27, 51, 39, .11);
+        }
+
+        .board-top {
+            display: flex;
+            height: 47px;
+            align-items: center;
+            justify-content: space-between;
+            padding-inline: 18px;
+            border-bottom: 1px solid #e8ece7;
+        }
+
+        .board-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font: 800 11px var(--font-display);
+        }
+
+        .mini-mark {
+            width: 14px;
+            height: 14px;
+            border-radius: 50% 50% 50% 3px;
+            background: var(--green);
+        }
+
+        .board-period {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .board-body {
+            display: grid;
+            grid-template-columns: 126px 1fr;
+            min-height: 278px;
+        }
+
+        .board-menu {
+            padding: 17px 12px;
+            border-right: 1px solid #e8ece7;
+        }
+
+        .board-menu span {
+            display: block;
+            margin: 0 0 7px;
+            padding: 8px 9px;
+            color: #7a857e;
+            font-size: 9px;
+        }
+
+        .board-menu span.selected {
+            background: #edf4e5;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .board-content {
+            padding: 19px;
+        }
+
+        .board-content h3 {
+            margin: 0;
+            font: 700 14px var(--font-display);
+        }
+
+        .board-subtitle {
+            margin-top: 3px;
+            color: #8a938c;
+            font-size: 9px;
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .metric {
+            padding: 11px;
+            border: 1px solid #e8ece7;
+        }
+
+        .metric small {
+            display: block;
+            color: #77827a;
+            font-size: 8px;
+        }
+
+        .metric strong {
+            display: block;
+            margin-top: 5px;
+            font: 700 15px var(--font-display);
+        }
+
+        .metric em {
+            color: #559174;
+            font-size: 8px;
+            font-style: normal;
+        }
+
+        .table-head,
+        .table-line {
+            display: grid;
+            grid-template-columns: 1.5fr .8fr .8fr;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 9px;
+            font-size: 8px;
+        }
+
+        .table-head {
+            margin-top: 14px;
+            background: #f4f6f2;
+            color: #7c877f;
+            font-weight: 700;
+        }
+
+        .table-line {
+            border-bottom: 1px solid #eff1ed;
+            color: #4b5850;
+        }
+
+        .table-line strong {
+            color: #263a30;
+        }
+
+        .status {
+            justify-self: start;
+            padding: 2px 6px;
+            background: #eaf5e9;
+            color: #39744c;
+            font-size: 7px;
+        }
+
+        .floating-note {
+            position: absolute;
+            right: 0;
+            bottom: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            background: var(--green);
+            color: white;
+            box-shadow: 0 10px 24px rgba(22, 75, 60, .2);
+        }
+
+        .floating-note-icon {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--lime);
+            color: var(--green);
+        }
+
+        .floating-note-icon svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .floating-note small {
+            display: block;
+            color: rgba(255, 255, 255, .66);
+            font-size: 9px;
+        }
+
+        .floating-note strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .modules {
+            background: #fff;
+        }
+
+        .modules-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .modules-head .section-copy {
+            max-width: 390px;
+            margin: 0 0 4px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            margin-top: 47px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .module {
+            min-height: 255px;
+            padding: 27px 26px 26px 0;
+        }
+
+        .module+.module {
+            padding-left: 26px;
+            border-left: 1px solid var(--line);
+        }
+
+        .module:nth-child(n+4) {
+            border-top: 1px solid var(--line);
+        }
+
+        .module-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            background: #eff4eb;
+            color: var(--green);
+        }
+
+        .module-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .module h3 {
+            margin: 19px 0 8px;
+            font: 700 18px var(--font-display);
+        }
+
+        .module p {
+            max-width: 310px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .module-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 17px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .module-link svg {
+            width: 14px;
+            height: 14px;
+            transition: transform .2s;
+        }
+
+        .module-link:hover svg {
+            transform: translateX(3px);
+        }
+
+        .capabilities {
+            padding-block: 74px;
+            background: #f0f3ec;
+        }
+
+        .capabilities-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .capabilities-head .section-heading {
+            margin-top: 14px;
+        }
+
+        .capability-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 37px;
+        }
+
+        .capability-group {
+            padding-top: 18px;
+            border-top: 2px solid var(--green);
+        }
+
+        .capability-group h3 {
+            margin: 0 0 15px;
+            font: 700 17px var(--font-display);
+        }
+
+        .capability-group ul {
+            display: grid;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .capability-group li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #526058;
+            font-size: 12px;
+        }
+
+        .capability-group li::before {
+            width: 6px;
+            height: 6px;
+            flex: 0 0 auto;
+            margin-top: 7px;
+            border-radius: 50%;
+            background: var(--orange);
+            content: "";
+        }
+
+        .parent-section {
+            padding-block: 100px;
+            background: #eef2e9;
+        }
+
+        .parent-grid {
+            display: grid;
+            grid-template-columns: 1fr .9fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .parent-copy .section-heading {
+            margin-top: 16px;
+        }
+
+        .parent-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 27px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .parent-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            color: #435149;
+            font-size: 14px;
+        }
+
+        .check {
+            display: grid;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            background: #dcebc9;
+            color: var(--green);
+        }
+
+        .check svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .phone-scene {
+            position: relative;
+            display: flex;
+            min-height: 400px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #dce7d7;
+        }
+
+        .phone-scene::before,
+        .phone-scene::after {
+            position: absolute;
+            border: 1px solid rgba(22, 75, 60, .12);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .phone-scene::before {
+            width: 370px;
+            height: 370px;
+        }
+
+        .phone-scene::after {
+            width: 290px;
+            height: 290px;
+        }
+
+        .phone {
+            position: relative;
+            z-index: 1;
+            width: 218px;
+            padding: 8px;
+            border: 3px solid #222e28;
+            border-radius: 28px;
+            background: #1c2922;
+            box-shadow: 0 22px 45px rgba(23, 43, 31, .23);
+            transform: rotate(-4deg);
+        }
+
+        .phone-screen {
+            min-height: 352px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #fbfcf8;
+        }
+
+        .phone-top {
+            height: 26px;
+            background: #fbfcf8;
+        }
+
+        .app-header {
+            padding: 12px 14px 14px;
+            background: var(--green);
+            color: white;
+        }
+
+        .app-brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font: 700 11px var(--font-display);
+        }
+
+        .app-brand span {
+            color: var(--lime);
+        }
+
+        .app-greeting {
+            margin-top: 19px;
+            color: rgba(255, 255, 255, .65);
+            font-size: 8px;
+        }
+
+        .app-name {
+            margin-top: 2px;
+            font: 700 17px var(--font-display);
+        }
+
+        .app-body {
+            padding: 13px;
+        }
+
+        .app-label {
+            color: #7d8981;
+            font-size: 8px;
+        }
+
+        .app-balance {
+            margin-top: 4px;
+            font: 800 23px var(--font-display);
+        }
+
+        .app-caption {
+            color: #7b877e;
+            font-size: 8px;
+        }
+
+        .app-pay {
+            display: block;
+            margin-top: 11px;
+            padding: 8px 10px;
+            background: var(--lime);
+            color: var(--green-dark);
+            text-align: center;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .app-section-title {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 17px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .app-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eaeee8;
+            font-size: 8px;
+        }
+
+        .app-row small {
+            display: block;
+            color: #829087;
+            font-size: 7px;
+        }
+
+        .app-row b {
+            color: #477a53;
+            font-size: 7px;
+        }
+
+        .app-tabs {
+            display: flex;
+            justify-content: space-around;
+            padding: 11px 5px;
+            border-top: 1px solid #e8ede7;
+            color: #708077;
+            font-size: 7px;
+        }
+
+        .app-tabs .active {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .phone-tag {
+            position: absolute;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 15px;
+            background: white;
+            box-shadow: 0 9px 24px rgba(38, 61, 44, .12);
+        }
+
+        .phone-tag.one {
+            top: 66px;
+            left: 8%;
+        }
+
+        .phone-tag.two {
+            right: 5%;
+            bottom: 67px;
+        }
+
+        .phone-tag svg {
+            width: 18px;
+            height: 18px;
+            color: var(--green);
+        }
+
+        .phone-tag span {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .phone-tag small {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 400;
+        }
+
+        .how-section {
+            padding-block: 100px;
+        }
+
+        .how-head {
+            text-align: center;
+        }
+
+        .how-head .section-heading {
+            margin: 15px auto 0;
+        }
+
+        .how-head .section-copy {
+            margin: 15px auto 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 54px;
+        }
+
+        .step {
+            position: relative;
+            padding-top: 23px;
+            border-top: 1px solid #cfd7ce;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -15px;
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border: 1px solid #cfd7ce;
+            border-radius: 50%;
+            background: var(--paper);
+            color: var(--green);
+            font: 700 11px var(--font-display);
+        }
+
+        .step h3 {
+            margin: 9px 0 7px;
+            font: 700 17px var(--font-display);
+        }
+
+        .step p {
+            max-width: 300px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .faq-section {
+            padding-block: 90px;
+            background: #fff;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: .7fr 1.3fr;
+            gap: 80px;
+        }
+
+        .faq-intro .section-heading {
+            margin-top: 15px;
+        }
+
+        .faq-intro p {
+            max-width: 310px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .faq-intro a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 8px;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .faq-intro a svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-question {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 19px 0;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .faq-question svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+            color: var(--green);
+            transition: transform .2s;
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .25s;
+        }
+
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer>div {
+            overflow: hidden;
+        }
+
+        .faq-answer p {
+            max-width: 660px;
+            margin: 0;
+            padding: 0 35px 18px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .cta-section {
+            padding-block: 74px;
+            background: var(--green);
+            color: white;
+        }
+
+        .cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+        }
+
+        .cta-inner h2 {
+            max-width: 650px;
+            margin: 10px 0 0;
+            font: 700 clamp(30px, 4vw, 46px)/1.1 var(--font-display);
+        }
+
+        .cta-inner p {
+            margin: 12px 0 0;
+            color: rgba(255, 255, 255, .72);
+            font-size: 14px;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .cta-actions small {
+            color: rgba(255, 255, 255, .65);
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .footer {
+            padding-block: 27px;
+            background: #102b23;
+            color: white;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .footer .brand {
+            font-size: 18px;
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 21px;
+            color: rgba(255, 255, 255, .68);
+            font-size: 11px;
+        }
+
+        .footer-meta a:hover {
+            color: var(--lime);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, .5);
+            font-size: 10px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(17px);
+            transition: opacity .55s, transform .55s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(13px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                gap: 17px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr .68fr;
+            }
+
+            .hero-aside {
+                padding: 18px;
+            }
+
+            .platform-grid,
+            .parent-grid {
+                gap: 40px;
+            }
+
+            .platform-grid {
+                grid-template-columns: .8fr 1.2fr;
+            }
+
+            .faq-grid {
+                gap: 45px;
+            }
+
+            .module {
+                padding-right: 18px;
+            }
+
+            .module+.module {
+                padding-left: 18px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .wrap {
+                width: min(100% - 36px, var(--wrap));
+            }
+
+            .nav {
+                min-height: 66px;
+            }
+
+            .nav .button {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 65px;
+                right: 0;
+                left: 0;
+                display: none;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 18px 16px;
+                border-bottom: 1px solid var(--line);
+                background: var(--paper);
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .nav-links a {
+                padding: 11px 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero::before {
+                background-position: 58% center;
+            }
+
+            .hero-inner {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 31px;
+                padding-block: 76px 45px;
+            }
+
+            .hero h1 {
+                max-width: 540px;
+                font-size: clamp(43px, 12vw, 60px);
+            }
+
+            .hero-copy>p {
+                max-width: 500px;
+                font-size: 15px;
+            }
+
+            .hero-aside {
+                justify-self: start;
+                width: min(100%, 380px);
+                margin: 0;
+            }
+
+            .trust-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 17px 12px;
+                padding-block: 20px;
+            }
+
+            .trust-intro {
+                grid-column: 1 / -1;
+            }
+
+            .trust-item {
+                font-size: 11px;
+            }
+
+            .trust-icon {
+                width: 30px;
+                height: 30px;
+            }
+
+            .section,
+            .parent-section,
+            .how-section {
+                padding-block: 70px;
+            }
+
+            .platform-grid,
+            .parent-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .platform-intro {
+                max-width: 560px;
+            }
+
+            .platform-board {
+                min-height: 320px;
+                padding: 14px;
+            }
+
+            .board-body {
+                grid-template-columns: 94px 1fr;
+                min-height: 246px;
+            }
+
+            .board-menu {
+                padding: 12px 7px;
+            }
+
+            .board-menu span {
+                padding: 7px 5px;
+                font-size: 8px;
+            }
+
+            .board-content {
+                padding: 14px 10px;
+            }
+
+            .metric-row {
+                gap: 5px;
+            }
+
+            .metric {
+                padding: 8px 6px;
+            }
+
+            .metric strong {
+                font-size: 12px;
+            }
+
+            .floating-note {
+                right: -3px;
+                bottom: 3px;
+            }
+
+            .modules-head {
+                display: block;
+            }
+
+            .modules-head .section-copy {
+                margin-top: 14px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 31px;
+            }
+
+            .module {
+                min-height: 230px;
+                padding: 21px 13px 19px 0;
+            }
+
+            .module+.module {
+                padding-left: 13px;
+            }
+
+            .module:nth-child(odd) {
+                border-left: 0;
+                padding-left: 0;
+            }
+
+            .module:nth-child(even) {
+                border-left: 1px solid var(--line);
+            }
+
+            .module:nth-child(3) {
+                border-top: 1px solid var(--line);
+            }
+
+            .module h3 {
+                font-size: 15px;
+            }
+
+            .module p {
+                font-size: 12px;
+            }
+
+            .module-link {
+                font-size: 11px;
+            }
+
+            .capabilities-head {
+                display: block;
+            }
+
+            .capability-columns {
+                grid-template-columns: 1fr;
+                gap: 27px;
+                margin-top: 27px;
+            }
+
+            .capability-group {
+                padding-top: 14px;
+            }
+
+            .capability-group ul {
+                grid-template-columns: 1fr 1fr;
+                column-gap: 18px;
+            }
+
+            .capability-group li {
+                font-size: 11px;
+            }
+
+            .parent-grid {
+                gap: 28px;
+            }
+
+            .parent-copy {
+                order: 0;
+            }
+
+            .phone-scene {
+                min-height: 360px;
+            }
+
+            .phone-tag.one {
+                left: 3%;
+            }
+
+            .phone-tag.two {
+                right: 2%;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-top: 40px;
+            }
+
+            .step {
+                padding-bottom: 4px;
+            }
+
+            .faq-grid {
+                gap: 22px;
+            }
+
+            .faq-section {
+                padding-block: 70px;
+            }
+
+            .cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cta-actions {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-meta {
+                gap: 12px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Sutra home"><span class="brand-mark">S</span> sutra</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#platform">Platform</a>
+                <a href="#features">What it does</a>
+                <a href="#parents">Parent app</a>
+                <a href="#how">Getting started</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <a class="button"
+                href="https://wa.me/2347078593555?text=Hello%2C%20I%27d%20like%20to%20see%20a%20Sutra%20school%20management%20demo."
+                target="_blank" rel="noopener">Request a walkthrough <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg></button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-inner wrap">
+                <div class="hero-copy">
+                    <span class="eyebrow">A clearer way to run your school</span>
+                    <h1>School days run better when <span>everything works together.</span></h1>
+                    <p>Bring fees, student records, results and parent communication into one practical system built for
+                        the everyday work of Nigerian schools.</p>
+                    <div class="hero-actions">
+                        <a class="button button-lime"
+                            href="https://wa.me/2347078593555?text=Hello%2C%20I%27d%20like%20to%20book%20a%20Sutra%20walkthrough%20for%20my%20school."
+                            target="_blank" rel="noopener">Book a walkthrough <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                        <a class="button button-light" href="#platform">Explore the platform</a>
+                    </div>
+                    <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 7 10 17l-5-5" />
+                        </svg> One connected experience for school teams and families</div>
+                </div>
+                <aside class="hero-aside" aria-label="Platform overview">
+                    <div class="aside-label"><span>ONE SCHOOL, IN SYNC</span><span class="live-dot">Connected</span>
+                    </div>
+                    <h2 class="aside-title">Less chasing. More clarity.</h2>
+                    <p class="aside-text">Keep school operations moving while families stay informed about the things
+                        that matter.</p>
+                    <div class="aside-rule"></div>
+                    <div class="aside-row"><span>School operations</span><strong>In one place</strong></div>
+                    <div class="signal-bar"><span></span></div>
+                    <div class="aside-row" style="margin-top:15px"><span>Parents and guardians</span><strong>In the
+                            loop</strong></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Product pillars">
+            <div class="trust-inner wrap">
+                <div class="trust-intro">Designed around the people who keep a school moving.</div>
+                <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="5" width="18" height="15" rx="2" />
+                            <path d="M7 3v4m10-4v4M3 10h18" />
+                        </svg></span>School teams</div>
+                <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path
+                                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg></span>Parents & guardians</div>
+                <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+                            <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+                        </svg></span>One connected platform</div>
+            </div>
+        </section>
+
+        <section class="section" id="platform">
+            <div class="platform-grid wrap">
+                <div class="platform-intro reveal">
+                    <span class="eyebrow">A practical school command centre</span>
+                    <h2 class="section-heading">Know what’s happening. Act with confidence.</h2>
+                    <p class="section-copy">Sutra brings the essential day-to-day work of your school into a shared
+                        workspace, so your team can spend less time piecing information together.</p>
+                    <a class="button"
+                        href="https://wa.me/2347078593555?text=Hello%2C%20please%20show%20me%20how%20Sutra%20works%20for%20school%20administrators."
+                        target="_blank" rel="noopener">See the school platform <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></a>
+                </div>
+                <div class="platform-board reveal" aria-label="Illustration of the school management dashboard">
+                    <div class="board-window">
+                        <div class="board-top">
+                            <div class="board-brand"><span class="mini-mark"></span> sutra <span
+                                    style="color:#8a958d;font-weight:500">/ Sample school</span></div>
+                            <div class="board-period">Demo data &nbsp; · &nbsp; Current term</div>
+                        </div>
+                        <div class="board-body">
+                            <div class="board-menu"><span
+                                    class="selected">Overview</span><span>Students</span><span>Fees &
+                                    payments</span><span>Results</span><span>Attendance</span><span>Messages</span>
+                            </div>
+                            <div class="board-content">
+                                <h3>Good morning, Admin</h3>
+                                <div class="board-subtitle">Here’s your school at a glance.</div>
+                                <div class="metric-row">
+                                    <div class="metric"><small>Fees collected</small><strong>₦8.42m</strong><em>Term to
+                                            date</em></div>
+                                    <div class="metric"><small>Outstanding</small><strong>₦2.16m</strong><em>Across all
+                                            classes</em></div>
+                                    <div class="metric"><small>Attendance</small><strong>94.8%</strong><em>Today</em>
+                                    </div>
+                                </div>
+                                <div class="table-head"><span>Recent
+                                        payments</span><span>Amount</span><span>Status</span></div>
+                                <div class="table-line"><strong>Amara Okafor</strong><span>₦85,000</span><span
+                                        class="status">Received</span></div>
+                                <div class="table-line"><strong>Daniel Yusuf</strong><span>₦42,500</span><span
+                                        class="status">Received</span></div>
+                                <div class="table-line"><strong>Imani Bello</strong><span>₦120,000</span><span
+                                        class="status">Received</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-note"><span class="floating-note-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="m5 12 4 4L19 6" />
+                            </svg></span><span><small>School operations</small><strong>One clear picture</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section modules" id="features">
+            <div class="wrap">
+                <div class="modules-head reveal">
+                    <div><span class="eyebrow">Made for the work behind the classroom</span>
+                        <h2 class="section-heading" style="margin-top:15px">The essentials, working in step.</h2>
+                    </div>
+                    <p class="section-copy">From the bursar’s desk to the classroom and back home, give every part of
+                        your school a more connected way to work.</p>
+                </div>
+                <div class="module-grid">
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="15" rx="2" />
+                                <path d="M7 3v4m10-4v4M3 10h18m4 5h4" />
+                            </svg></span>
+                        <h3>Fees & payments</h3>
+                        <p>Set class fees, issue term bills, record cash or transfer payments, and keep receipts and
+                            balances together.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20fees%20and%20payments%20in%20Sutra."
+                            target="_blank" rel="noopener">Explore fee management <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <path
+                                    d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+                                <path d="M8 7h8m-8 4h8" />
+                            </svg></span>
+                        <h3>Results & report cards</h3>
+                        <p>Enter and review marks, manage assessments, publish results and generate report cards for
+                            families.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20results%20and%20report%20cards%20in%20Sutra."
+                            target="_blank" rel="noopener">Explore academic tools <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <path
+                                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg></span>
+                        <h3>Students & staff</h3>
+                        <p>Organise student records, guardians, classes, subjects, school sessions and staff
+                            permissions.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20student%20and%20staff%20management%20in%20Sutra."
+                            target="_blank" rel="noopener">Explore school records <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 3v18h18M7 14l4-4 4 3 6-7" />
+                            </svg></span>
+                        <h3>Attendance & insights</h3>
+                        <p>Record attendance and see fee collection, balances and cash activity through focused school
+                            reports.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20attendance%20and%20school%20reports%20in%20Sutra."
+                            target="_blank" rel="noopener">Explore school reporting <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <path
+                                    d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+                            </svg></span>
+                        <h3>Parent communication</h3>
+                        <p>Keep families up to date with announcements, fee reminders, receipts and published report
+                            cards.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20parent%20communication%20in%20Sutra."
+                            target="_blank" rel="noopener">Explore family updates <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                    <article class="module reveal"><span class="module-icon"><svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8">
+                                <rect x="5" y="2" width="14" height="20" rx="2" />
+                                <path d="M12 18h.01M9 6h6" />
+                            </svg></span>
+                        <h3>Work that can keep moving</h3>
+                        <p>Staff can prepare selected payments, attendance and score updates offline, then sync when
+                            back online.</p><a class="module-link"
+                            href="https://wa.me/2347078593555?text=I%27d%20like%20to%20learn%20about%20offline%20staff%20workflows%20in%20Sutra."
+                            target="_blank" rel="noopener">Ask about offline workflows <svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="capabilities" aria-labelledby="capabilities-title">
+            <div class="wrap">
+                <div class="capabilities-head reveal">
+                    <div><span class="eyebrow">A wider view of school life</span>
+                        <h2 class="section-heading" id="capabilities-title">From admissions to the last bell.</h2>
+                    </div>
+                    <p class="section-copy">A broad set of connected tools lets your school build a smoother rhythm
+                        across the full school day.</p>
+                </div>
+                <div class="capability-columns">
+                    <div class="capability-group reveal">
+                        <h3>Run the school</h3>
+                        <ul>
+                            <li>Admissions applications and decisions</li>
+                            <li>Student profiles, guardians and ID cards</li>
+                            <li>Sessions, terms, classes and staff roles</li>
+                            <li>Fee structures, discounts and payment plans</li>
+                            <li>Online payments, transfers and receipts</li>
+                            <li>Debtor lists and payment reminders</li>
+                            <li>Expenses, cash counts and money reports</li>
+                            <li>School shop stock and sales</li>
+                            <li>Payroll, staff attendance and leave</li>
+                        </ul>
+                    </div>
+                    <div class="capability-group reveal">
+                        <h3>Teach &amp; support learning</h3>
+                        <ul>
+                            <li>Student attendance and class timetables</li>
+                            <li>Subject and teacher assignments</li>
+                            <li>Lesson notes with review workflows</li>
+                            <li>Score entry, Excel import and broadsheets</li>
+                            <li>Published report cards and annual results</li>
+                            <li>Class comments, ratings and promotion</li>
+                            <li>Homework, submissions and attachments</li>
+                            <li>Computer-based tests and marking</li>
+                            <li>Practice exams, revision and progress</li>
+                        </ul>
+                    </div>
+                    <div class="capability-group reveal">
+                        <h3>Keep families connected</h3>
+                        <ul>
+                            <li>Parent app with linked-child switching</li>
+                            <li>Fee balances, payment and receipts</li>
+                            <li>Published results and report card PDFs</li>
+                            <li>School news, messages and attachments</li>
+                            <li>Announcements and calendar events</li>
+                            <li>WhatsApp, SMS and email updates</li>
+                            <li>Push notifications for important updates</li>
+                            <li>Student bank transfer account details</li>
+                            <li>Selected staff workflows available offline</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="parent-section" id="parents">
+            <div class="parent-grid wrap">
+                <div class="parent-copy reveal">
+                    <span class="eyebrow">For the people at home</span>
+                    <h2 class="section-heading">A more informed parent is a stronger partner.</h2>
+                    <p class="section-copy">The School Parent app gives families a direct, convenient view of their
+                        child’s school information, wherever the day takes them.</p>
+                    <ul class="parent-list">
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg></span>See fee balances, term bills and payment history</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg></span>Pay online or use a child’s bank transfer details</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg></span>Open receipts and published report cards</li>
+                        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg></span>Read school announcements and attached files</li>
+                    </ul>
+                    <a class="button" style="margin-top:27px"
+                        href="https://wa.me/2347078593555?text=Hello%2C%20I%27d%20like%20to%20see%20how%20the%20School%20Parent%20app%20works."
+                        target="_blank" rel="noopener">See the parent experience <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></a>
+                </div>
+                <div class="phone-scene reveal" aria-label="Illustration of the School Parent mobile app">
+                    <div class="phone-tag one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg><span>Your child’s school<small>Information in one place</small></span></div>
+                    <div class="phone">
+                        <div class="phone-screen">
+                            <div class="phone-top"></div>
+                            <div class="app-header">
+                                <div class="app-brand">SUTRA <span>•••</span></div>
+                                <div class="app-greeting">GOOD MORNING</div>
+                                <div class="app-name">Hello, Tola</div>
+                            </div>
+                            <div class="app-body">
+                                <div class="app-label">AMARA'S FEE BALANCE</div>
+                                <div class="app-balance">₦85,000</div>
+                                <div class="app-caption">Second term · Due 20 Jan</div>
+                                <div class="app-pay">View fees & make payment</div>
+                                <div class="app-section-title">Recent activity <span style="color:#55836a">See
+                                        all</span></div>
+                                <div class="app-row"><span>Tuition payment<small>Today · Receipt
+                                            available</small></span><b>RECEIVED</b></div>
+                                <div class="app-row"><span>Term 2 report card<small>Published · View
+                                            report</small></span><b>NEW</b></div>
+                                <div class="app-row"><span>School announcement<small>Sports day
+                                            update</small></span><b>NEW</b></div>
+                            </div>
+                            <div class="app-tabs"><span
+                                    class="active">Home</span><span>Fees</span><span>Results</span><span>News</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phone-tag two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5" />
+                        </svg><span>Updates that matter<small>Fees · results · school news</small></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-section" id="how">
+            <div class="wrap">
+                <div class="how-head reveal"><span class="eyebrow">A simple start</span>
+                    <h2 class="section-heading">Set up for your school, with your team.</h2>
+                    <p class="section-copy">Start with a conversation. We’ll understand your school’s needs and walk you
+                        through the workflows that matter most.</p>
+                </div>
+                <div class="steps">
+                    <article class="step reveal"><span class="step-num">01</span>
+                        <h3>Tell us about your school</h3>
+                        <p>Share your school size, current process and the areas you want to make easier.</p>
+                    </article>
+                    <article class="step reveal"><span class="step-num">02</span>
+                        <h3>See Sutra in action</h3>
+                        <p>Get a guided walkthrough of the school platform and parent app, focused on your priorities.
+                        </p>
+                    </article>
+                    <article class="step reveal"><span class="step-num">03</span>
+                        <h3>Plan your next step</h3>
+                        <p>Discuss onboarding, school setup and a practical way to bring your team on board.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <div class="faq-grid wrap">
+                <div class="faq-intro reveal"><span class="eyebrow">Good to know</span>
+                    <h2 class="section-heading">A few questions, answered.</h2>
+                    <p>Have a question that isn’t here? Send us a message and we’ll get back to you.</p><a
+                        href="https://wa.me/2347078593555?text=Hello%2C%20I%20have%20a%20question%20about%20Sutra."
+                        target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <path
+                                d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+                        </svg> Chat with us on WhatsApp</a>
+                </div>
+                <div class="faq-list reveal">
+                    <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true">Who
+                            is Sutra for?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14m-7-7h14" />
+                            </svg></button>
+                        <div class="faq-answer">
+                            <div>
+                                <p>Sutra is built for private schools that want a more connected way to manage everyday
+                                    administration, fees, academics and communication with families.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">What can
+                            parents do in the app?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14m-7-7h14" />
+                            </svg></button>
+                        <div class="faq-answer">
+                            <div>
+                                <p>Parents can see their linked children’s fee information and payment history, pay fees
+                                    online, view receipts and published report cards, and read school announcements.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Can staff
+                            use Sutra without an internet connection?<svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14m-7-7h14" />
+                            </svg></button>
+                        <div class="faq-answer">
+                            <div>
+                                <p>Selected staff workflows support offline work, including recording payments and
+                                    entering attendance or scores. Changes sync when the device reconnects. The parent
+                                    app keeps previously loaded information available on the device; payments still
+                                    require a connection.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How do
+                            online payments work?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14m-7-7h14" />
+                            </svg></button>
+                        <div class="faq-answer">
+                            <div>
+                                <p>Parents are taken to Paystack’s secure checkout to pay online. A payment is marked as
+                                    received only after the payment provider confirms it to the school platform.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How do we
+                            get started or discuss pricing?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 5v14m-7-7h14" />
+                            </svg></button>
+                        <div class="faq-answer">
+                            <div>
+                                <p>Contact us to arrange a walkthrough and tell us about your school. We’ll discuss
+                                    setup and the right next step for your team.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-inner wrap">
+                <div><span class="eyebrow" style="color:var(--lime)">Your school, better connected</span>
+                    <h2>Make room for the work that matters.</h2>
+                    <p>See how Sutra could fit the way your school works today.</p>
+                </div>
+                <div class="cta-actions"><a class="button button-lime"
+                        href="https://wa.me/2347078593555?text=Hello%2C%20I%27d%20like%20to%20request%20a%20Sutra%20walkthrough%20for%20my%20school."
+                        target="_blank" rel="noopener">Request a walkthrough <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg></a><small>No pressure. Just a practical conversation.</small></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner wrap">
+            <a class="brand" href="#home"><span class="brand-mark">S</span> sutra</a>
+            <div class="footer-meta"><span>School management, thoughtfully connected.</span><a
+                    href="tel:+2347078593555">07078593555</a><a href="https://wa.me/2347078593555" target="_blank"
+                    rel="noopener">WhatsApp</a><span class="copyright">© <span id="year"></span> Sutra</span></div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector("#menuToggle");
+        const navLinks = document.querySelector("#navLinks");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+            });
+        });
+
+        document.querySelectorAll(".faq-question").forEach((button) => {
+            button.addEventListener("click", () => {
+                const item = button.closest(".faq-item");
+                const isOpen = item.classList.toggle("open");
+                button.setAttribute("aria-expanded", String(isOpen));
+            });
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+        document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
